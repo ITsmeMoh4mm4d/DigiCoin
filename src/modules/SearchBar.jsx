@@ -12,7 +12,7 @@ const SearchBar = ({ currency, setCurrency }) => {
 
   useEffect(() => {
     const getSearchData = async () => {
-      setIsLoading(true);
+      // setIsLoading(true);
       setSearchCoins([]);
       if (!text) {
         setIsLoading(false);
@@ -25,8 +25,8 @@ const SearchBar = ({ currency, setCurrency }) => {
 
         const result = await response.json();
         if (result.coins) {
-          setIsLoading(false);
           setSearchCoins(result.coins);
+          setIsLoading(false);
         } else {
           alert(result.status.error_message);
         }
@@ -37,6 +37,7 @@ const SearchBar = ({ currency, setCurrency }) => {
       }
     };
 
+    setIsLoading(true);
     getSearchData();
     return () => {
       controller.abort();
@@ -44,7 +45,7 @@ const SearchBar = ({ currency, setCurrency }) => {
   }, [text]);
 
   return (
-    <div className={serachBox}>
+    <div className={styles.serachBox}>
       <input
         type="text"
         name="searchBox"
@@ -61,20 +62,19 @@ const SearchBar = ({ currency, setCurrency }) => {
         <option value="eur">EUR</option>
         <option value="jpy">JPY</option>
       </select>
-      <div className={styles.searchResult}>
-        <ul>
-          {!isLoading ? (
-            searchCoins.map((coin) => (
+      {(!!searchCoins.length || isLoading) && (
+        <div className={styles.searchResult}>
+          {isLoading && <InfinitySpin width="200" color="#3874ff" />}
+          <ul>
+            {searchCoins.map((coin) => (
               <li key={coin.id}>
                 <img src={coin.thumb} alt={coin.name} />
                 <p>{coin.name}</p>
               </li>
-            ))
-          ) : (
-            <InfinitySpin width="80" color="#3874ff" />
-          )}
-        </ul>
-      </div>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 };
