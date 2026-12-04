@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 
 import { searchHandler } from "../services/api";
 import { InfinitySpin } from "react-loader-spinner";
+import styles from "../styles/searchBox.module.css";
 
 const SearchBar = ({ currency, setCurrency }) => {
   const [text, setText] = useState("");
@@ -43,7 +44,7 @@ const SearchBar = ({ currency, setCurrency }) => {
   }, [text]);
 
   return (
-    <div>
+    <div className={serachBox}>
       <input
         type="text"
         name="searchBox"
@@ -60,7 +61,7 @@ const SearchBar = ({ currency, setCurrency }) => {
         <option value="eur">EUR</option>
         <option value="jpy">JPY</option>
       </select>
-      <div>
+      <div className={styles.searchResult}>
         <ul>
           {!isLoading ? (
             searchCoins.map((coin) => (
