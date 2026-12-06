@@ -6,9 +6,9 @@ import styles from "../styles/tableCoin.module.css";
 
 import chartUp from "../assets/chart-up.svg";
 import chartDown from "../assets/chart-down.svg";
-import { currencySignHandler } from "../services/api";
+import { chartHandler, currencySignHandler } from "../services/api";
 
-const CoinsTableList = ({ coins, isLoading, currency }) => {
+const CoinsTableList = ({ coins, isLoading, currency, setModal }) => {
   return (
     <div className={styles.container}>
       {isLoading ? (
@@ -27,7 +27,12 @@ const CoinsTableList = ({ coins, isLoading, currency }) => {
           </thead>
           <tbody>
             {coins.map((coin) => (
-              <TableRow coin={coin} key={coin.id} currency={currency} />
+              <TableRow
+                coin={coin}
+                key={coin.id}
+                currency={currency}
+                setModal={setModal}
+              />
             ))}
           </tbody>
         </table>
@@ -38,6 +43,7 @@ const CoinsTableList = ({ coins, isLoading, currency }) => {
 
 const TableRow = ({
   coin: {
+    id,
     image,
     symbol,
     name,
@@ -46,11 +52,22 @@ const TableRow = ({
     total_volume,
   },
   currency,
+  setModal,
 }) => {
+  const fetchChartHandler = async () => {
+    try {
+      const res = await fetch(chartHandler(id, currency));
+      const json = await res.json();
+      setModal(json);
+      console.log(json);
+    } catch (err) {
+      setModal(null);
+    }
+  };
   return (
     <tr>
       <td>
-        <div className={styles.symbol}>
+        <div className={styles.symbol} onClick={() => fetchChartHandler()}>
           <img src={image} alt={name} />
           <span>{symbol.toUpperCase()}</span>
         </div>
