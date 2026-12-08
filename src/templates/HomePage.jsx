@@ -35,7 +35,9 @@ const HomePage = () => {
         setModal={setModal}
       />
       <Pagination page={page} setPage={setPage} />
-      {!!modal && <ChartModal modal={modal} setModal={setModal} />}
+      {!!modal && (
+        <ChartModal currency={currency} modal={modal} setModal={setModal} />
+      )}
     </>
   );
 };

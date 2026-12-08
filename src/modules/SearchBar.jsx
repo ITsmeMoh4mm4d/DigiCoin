@@ -51,6 +51,7 @@ const SearchBar = ({ currency, setCurrency }) => {
         name="searchBox"
         id="searchBox"
         value={text}
+        placeholder="search .."
         onChange={(e) => setText(e.target.value)}
       />
       <select

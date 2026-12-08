@@ -1,4 +1,4 @@
-import Layout from "./components/Layout";
+import Layout from "./Layout/Layout.jsx";
 
 import HomePage from "./templates/HomePage";
 

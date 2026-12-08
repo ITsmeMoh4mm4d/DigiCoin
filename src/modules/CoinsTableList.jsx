@@ -1,12 +1,12 @@
 import React from "react";
 
 import { InfinitySpin } from "react-loader-spinner";
+import { chartHandler, currencySignHandler } from "../services/api";
 
 import styles from "../styles/tableCoin.module.css";
 
 import chartUp from "../assets/chart-up.svg";
 import chartDown from "../assets/chart-down.svg";
-import { chartHandler, currencySignHandler } from "../services/api";
 
 const CoinsTableList = ({ coins, isLoading, currency, setModal }) => {
   return (
@@ -41,8 +41,8 @@ const CoinsTableList = ({ coins, isLoading, currency, setModal }) => {
   );
 };
 
-const TableRow = ({
-  coin: {
+const TableRow = ({ coin, currency, setModal }) => {
+  const {
     id,
     image,
     symbol,
@@ -50,16 +50,13 @@ const TableRow = ({
     current_price,
     price_change_percentage_24h: price_change,
     total_volume,
-  },
-  currency,
-  setModal,
-}) => {
+  } = coin;
   const fetchChartHandler = async () => {
     try {
       const res = await fetch(chartHandler(id, currency));
       const json = await res.json();
-      setModal(json);
-      console.log(json);
+      setModal({ ...json, coin });
+      // console.log(json);
     } catch (err) {
       setModal(null);
     }
